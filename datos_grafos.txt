@@ -1,0 +1,32 @@
+library ieee;
+use ieee.std_logic_1164.all;
+use ieee.numeric_std.all;
+
+entity suma is
+  port (
+    A, B : in unsigned(3 downto 0);
+    S    : out unsigned(3 downto 0);
+    Cout : out std_logic
+  );
+end suma;
+
+architecture rtl of suma is
+  signal temp : unsigned(4 downto 0);
+begin
+  temp <= ('0' & A) + ('0' & B);
+  S    <= temp(3 downto 0);
+  Cout <= temp(4);
+end rtl;
+
+G1
+5
+0 1
+0 2
+1 3
+2 4
+G2
+4
+0->1
+1->2
+2->3
+3->0
